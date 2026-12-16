@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackjack</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="mesa">
+    <div class="tapete">
+      <!-- Serigrafía del tapete -->
+      <svg class="serigrafia" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <defs>
+          <path id="arco-titulo" d="M 170 101 A 600 600 0 0 0 830 101" />
+          <path id="arco-seguro" d="M 200 178.9 A 652 652 0 0 0 800 178.9" />
+          <path id="arco-reglas" d="M 220 241.6 A 700 700 0 0 0 780 241.6" />
+        </defs>
+        <text class="texto-grande">
+          <textPath href="#arco-titulo" startOffset="50%" text-anchor="middle">BLACKJACK PAGA 3 A 2</textPath>
+        </text>
+        <path class="linea" d="M 200 148.3 A 625 625 0 0 0 800 148.3" />
+        <text class="texto-banda">
+          <textPath href="#arco-seguro" startOffset="50%" text-anchor="middle">SEGURO PAGA 2 A 1</textPath>
+        </text>
+        <path class="linea" d="M 200 193.5 A 665 665 0 0 0 800 193.5" />
+        <text class="texto-pequeno">
+          <textPath href="#arco-reglas" startOffset="50%" text-anchor="middle">EL CRUPIER PIDE HASTA 16 Y SE PLANTA EN 17</textPath>
+        </text>
+      </svg>
+
+      <!-- Bandeja de fichas del crupier -->
+      <div class="bandeja" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <!-- Bandeja de descartes -->
+      <div class="descartes" aria-hidden="true"></div>
+
+      <!-- Zapato de cartas -->
+      <div class="zapato" id="zapato" aria-hidden="true">
+        <div class="boca" id="boca"></div>
+        <span class="contador" id="contador">52</span>
+      </div>
+
+      <!-- Zona donde caen las cartas -->
+      <div class="mano" id="mano"></div>
+    </div>
+  </main>
+
+  <input type="button" name="sacarCarta" id="sacarCarta" value="Sacar Carta">
+  <p class="sr-only" id="anuncio" aria-live="polite"></p>
+
+  <script src="script.js"></script>
+</body>
+</html>

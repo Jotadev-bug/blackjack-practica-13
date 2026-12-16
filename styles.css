@@ -1,0 +1,411 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --oro: #f1c40f;
+}
+
+/* Sala del casino */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+  font-family: Georgia, "Times New Roman", serif;
+  color: #f5e6b8;
+  background: radial-gradient(ellipse at 50% 15%, #4a3322 0%, #22150d 50%, #0a0604 100%);
+  overflow-x: hidden;
+}
+
+/* ===== Mesa ===== */
+
+/* Reposabrazos de cuero */
+/* La mesa se limita también por la altura de la ventana para que el botón siempre se vea */
+.mesa {
+  width: min(96vw, 1000px, calc((100vh - 8rem) * 1.55));
+  width: min(96vw, 1000px, calc((100dvh - 8rem) * 1.55));
+  padding: clamp(10px, 2.2vw, 22px);
+  border-radius: 48px 48px 50% 50% / 48px 48px 80% 80%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(180deg, #5a3520 0%, #3a2012 50%, #1c0e07 100%);
+  box-shadow:
+    0 40px 80px rgba(0, 0, 0, 0.75),
+    inset 0 2px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -8px 14px rgba(0, 0, 0, 0.6);
+}
+
+/* Tapete de fieltro */
+.tapete {
+  position: relative;
+  aspect-ratio: 1000 / 620;
+  /* Las cartas se escalan con el tamaño del tapete */
+  container-type: inline-size;
+  --carta-w: 9.2cqw;
+  --carta-h: calc(var(--carta-w) * 1.4);
+  border-radius: 30px 30px 50% 50% / 30px 30px 80% 80%;
+  background:
+    repeating-radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(115deg, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 50% 25%, #2fa462 0%, #1c7d45 45%, #0e4f2c 100%);
+  box-shadow:
+    inset 0 0 0 2px rgba(241, 196, 15, 0.25),
+    inset 0 12px 40px rgba(0, 0, 0, 0.55),
+    inset 0 -20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.serigrafia {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.serigrafia text {
+  font-family: Georgia, "Times New Roman", serif;
+  letter-spacing: 4px;
+}
+
+.texto-grande {
+  font-size: 36px;
+  font-weight: bold;
+  fill: rgba(241, 196, 15, 0.9);
+}
+
+.texto-banda {
+  font-size: 18px;
+  fill: rgba(255, 255, 255, 0.8);
+}
+
+.texto-pequeno {
+  font-size: 15px;
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+.linea {
+  fill: none;
+  stroke: rgba(241, 196, 15, 0.6);
+  stroke-width: 2;
+}
+
+/* Bandeja de fichas */
+.bandeja {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32%;
+  height: 11%;
+  display: flex;
+  gap: 3%;
+  padding: 0.6% 1.2% 1%;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(180deg, #0d0d0d, #2a2a2a);
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.5),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.08);
+}
+
+.bandeja span {
+  flex: 1;
+  border-radius: 999px;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.45), rgba(255, 255, 255, 0.25) 45%, rgba(0, 0, 0, 0.45)),
+    repeating-linear-gradient(180deg, var(--c) 0 5px, rgba(0, 0, 0, 0.35) 5px 6px);
+}
+
+.bandeja span:nth-child(1) { --c: #ecf0f1; }
+.bandeja span:nth-child(2) { --c: #c0392b; }
+.bandeja span:nth-child(3) { --c: #27ae60; }
+.bandeja span:nth-child(4) { --c: #222222; }
+.bandeja span:nth-child(5) { --c: #8e44ad; }
+.bandeja span:nth-child(6) { --c: #f39c12; }
+.bandeja span:nth-child(7) { --c: #2980b9; }
+.bandeja span:nth-child(8) { --c: #ecf0f1; }
+
+/* Bandeja de descartes (metacrilato) */
+.descartes {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  width: calc(var(--carta-w) * 1.15);
+  height: calc(var(--carta-h) * 0.75);
+  transform: rotate(12deg);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.05));
+  box-shadow:
+    0 8px 14px rgba(0, 0, 0, 0.4),
+    inset 0 0 12px rgba(255, 255, 255, 0.15);
+}
+
+/* Zapato */
+.zapato {
+  position: absolute;
+  top: 5%;
+  right: 4%;
+  width: calc(var(--carta-w) * 1.35);
+  height: calc(var(--carta-h) * 0.95);
+  transform: rotate(-12deg);
+}
+
+.zapato::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 10px 10px 6px 18px;
+  background: linear-gradient(135deg, #3a3a3a, #0e0e0e 60%);
+  box-shadow:
+    0 10px 18px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.boca {
+  position: absolute;
+  left: -14%;
+  bottom: 8%;
+  width: var(--carta-w);
+  height: calc(var(--carta-h) * 0.6);
+  border-radius: 6px;
+  background: #fbfbf8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.zapato.vacio .boca {
+  visibility: hidden;
+}
+
+.contador {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: max(0.6rem, 1.5cqw);
+  font-weight: bold;
+  color: var(--oro);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Zona donde caen las cartas */
+.mano {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 50%;
+  bottom: 4%;
+}
+
+/* ===== Cartas ===== */
+.carta {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--carta-w);
+  height: var(--carta-h);
+  font-size: calc(var(--carta-w) * 0.2);
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1a1a1a;
+  will-change: transform;
+}
+
+.carta.roja {
+  color: #c0141c;
+}
+
+.carta-interior {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(800px) rotateY(0deg);
+}
+
+.cara {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 7% / 5%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.frente {
+  background: linear-gradient(160deg, #ffffff 0%, #f7f5ee 60%, #ece8dc 100%);
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+
+.dorso {
+  transform: rotateY(180deg);
+  background: #fbfbf8;
+}
+
+/* Dibujo del reverso (cartas y zapato) */
+.dorso::before,
+.boca::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.18) 0 2px, transparent 2px 7px),
+    radial-gradient(circle, #d32f2f, #8e0e12);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.5);
+}
+
+/* Índices de las esquinas */
+.indice {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 0.9;
+  font-weight: bold;
+}
+
+.indice b {
+  font-size: 0.8em;
+  letter-spacing: -0.08em;
+}
+
+.indice i {
+  font-size: 0.65em;
+  font-style: normal;
+}
+
+.indice.arriba {
+  top: 5%;
+  left: 6%;
+}
+
+.indice.abajo {
+  bottom: 5%;
+  right: 6%;
+  transform: rotate(180deg);
+}
+
+/* Símbolos centrales (2 a 10) */
+.pips {
+  position: absolute;
+  inset: 19% 32%;
+}
+
+.pips span {
+  position: absolute;
+  font-size: 1em;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+}
+
+.pips span.invertido {
+  transform: translate(-50%, -50%) rotate(180deg);
+}
+
+/* As */
+.as {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3em;
+}
+
+/* Figuras (J, Q, K) */
+.figura {
+  position: absolute;
+  inset: 15% 20%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  background: linear-gradient(135deg, #fff6d6, #f3d98a 50%, #fff6d6);
+  box-shadow:
+    inset 0 0 0 3px #ffffff,
+    inset 0 0 0 4px rgba(0, 0, 0, 0.25);
+}
+
+.figura b {
+  font-size: 2.2em;
+  line-height: 1;
+}
+
+.figura i {
+  font-size: 1.4em;
+  font-style: normal;
+}
+
+/* ===== Botón con estilo de ficha dorada ===== */
+#sacarCarta {
+  font: inherit;
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  color: #3e2a00;
+  background: linear-gradient(180deg, #f9e07f 0%, #f1c40f 50%, #c99a06 100%);
+  border: 3px solid #fff3c4;
+  border-radius: 50px;
+  box-shadow:
+    0 6px 0 #8a6d03,
+    0 10px 20px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, filter 0.2s;
+}
+
+#sacarCarta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 0 #8a6d03,
+    0 14px 24px rgba(0, 0, 0, 0.5);
+}
+
+#sacarCarta:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #8a6d03,
+    0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+#sacarCarta:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Móvil: mesa más alta */
+@media (max-width: 600px) {
+  .mesa {
+    width: min(96vw, calc((100vh - 8rem) * 0.95));
+    width: min(96vw, calc((100dvh - 8rem) * 0.95));
+  }
+
+  .tapete {
+    aspect-ratio: 1 / 1;
+    --carta-w: 13cqw;
+  }
+}
